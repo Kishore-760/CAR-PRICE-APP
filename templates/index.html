@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+        .box {
+            width: 400px;
+            margin: auto;
+            margin-top: 100px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Car Price Predictor 🚗</h2>
+
+    <form method="post">
+        <input type="text" name="company" placeholder="Car Company" required>
+        <input type="number" name="year" placeholder="Year" required>
+        <input type="number" name="kms" placeholder="Kilometers Driven" required>
+
+        <select name="fuel">
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>CNG</option>
+        </select>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if price %}
+        <h3>Estimated Price: ₹ {{ price }}</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
